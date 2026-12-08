@@ -16,9 +16,10 @@ def _get_client() -> OpenAI:
         if not key:
             raise ValueError("OPENAI_API_KEY is not set in .env file")
         proxy = os.getenv("HTTP_PROXY")
-        if not proxy:
-            raise ValueError("HTTP_PROXY is not set in .env file")
-        client = OpenAI(api_key=key, http_client=httpx.Client(proxy=proxy))
+        if proxy:
+            client = OpenAI(api_key=key, http_client=httpx.Client(proxy=proxy))
+        else:
+            client = OpenAI(api_key=key)
     return client
 
 def make_gpt_request(text: str, prompt: str, model_name: str) -> str | None:
